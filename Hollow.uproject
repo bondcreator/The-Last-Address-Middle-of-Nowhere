@@ -1,0 +1,4 @@
+{
+ "FileVersion":3,"Modules":[{"Name":"Hollow","Type":"Runtime","LoadingPhase":"Default"}], "EngineAssociation":"5.9",
+ "Plugins":[{"Name":"ProceduralMeshComponent","Enabled":true},{"Name":"PythonScriptPlugin","Enabled":true,"TargetAllowList":["Editor"]}]
+}

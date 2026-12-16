@@ -1,0 +1,5 @@
+* text=auto
+*.uasset binary
+*.wav binary
+*.tga binary
+Content/Raw/world*.json -diff

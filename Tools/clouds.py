@@ -1,0 +1,17 @@
+import unreal as u
+lib=u.MaterialEditingLibrary
+m=u.AssetToolsHelpers.get_asset_tools().create_asset("M_Cirrus","/Game/Art",u.Material,u.MaterialFactoryNew())
+m.set_editor_property('two_sided',True)
+m.set_editor_property('blend_mode',u.BlendMode.BLEND_TRANSLUCENT)
+m.set_editor_property('shading_model',u.MaterialShadingModel.MSM_UNLIT)
+v=lib.create_material_expression(m,u.MaterialExpressionVertexColor,-600,0)
+p=lib.create_material_expression(m,u.MaterialExpressionVectorParameter,-600,250)
+p.set_editor_property('parameter_name','Tint')
+p.set_editor_property('default_value',u.LinearColor(.3,.18,.14,1))
+mul=lib.create_material_expression(m,u.MaterialExpressionMultiply,-320,0)
+assert lib.connect_material_expressions(v,'',mul,'A')
+assert lib.connect_material_expressions(p,'',mul,'B')
+assert lib.connect_material_property(mul,'',u.MaterialProperty.MP_EMISSIVE_COLOR)
+assert lib.connect_material_property(v,'A',u.MaterialProperty.MP_OPACITY)
+lib.recompile_material(m)
+u.EditorAssetLibrary.save_loaded_asset(m)
