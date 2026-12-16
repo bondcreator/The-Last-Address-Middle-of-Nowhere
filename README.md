@@ -1,10 +1,16 @@
-# The Last Address / Middle of Nowhere
+# The Last Address • Middle of Nowhere
 
-A short, first-person desert horror game for Windows. This is a development build of the Unreal Engine 5.9 project Hollow.
+Your GPS brings you to a lone farmhouse in the desert. Someone is watching from the upstairs window. Find four lights, solve their riddles, and open the last door.
 
-## Play
+**[Download for Windows](https://github.com/bondcreator/The-Last-Address-Middle-of-Nowhere/releases/download/v0.1.0-playtest.1/The-Last-Address-Music10.zip)** · [All downloads](https://github.com/bondcreator/The-Last-Address-Middle-of-Nowhere/releases)
 
-Download the Windows ZIP from [Releases](https://github.com/bondcreator/The-Last-Address-Middle-of-Nowhere/releases), extract the entire archive, and open **Hollow.exe**. Keep the Engine and Hollow folders beside it. The source archive contains the Unreal project. The title screen shows the full controls. Press Enter, Space or left-click to start the six-second pickup scene. Press Q to quit from the title. Headphones help with the mill and the upstairs music. The last encounter includes a brief bright pink flash.
+Extract the entire ZIP (329 MB) and double-click **Hollow.exe**. Keep the **Engine** and **Hollow** folders beside it. Press Enter, Space, or left-click to start. You don’t need Unreal Editor to play.
+
+![The farmhouse and windmill at sunset, with the witch watching from the red window](Farmhouse.png)
+
+## Playing
+
+The title screen lists all controls. Headphones help you hear the windmill and the music upstairs. The final encounter includes a brief bright pink flash.
 
 | Input | Action |
 | --- | --- |
@@ -22,7 +28,7 @@ Walk through the white lights downstairs. Each clue has a fixed place in the jou
 
 ## Night Shift
 
-Mind and original music by Satya Karthik Bhadrachalam. NIGHT SHIFT starts in the pickup, loops at 10% linear gain, and fades out over 0.85 seconds when you enter the final room. The stair cue remains separate. The packaged game reads the converted WAV directly. Your original MP3 is untouched.
+Mind and original music by Satya Karthik Bhadrachalam. NIGHT SHIFT starts in the pickup, loops at 10% linear gain, and fades out over 0.85 seconds when you enter the final room. The stair cue remains separate. The packaged game reads the converted WAV directly.
 
 Tools/DecodeTrack.cpp uses Windows Media Foundation to read the original 48 kHz stereo MP3 into Saved/night.pcm. Tools/track.py resamples it to the same 22.05 kHz mono PCM format used by the other game sounds. The converted track is already included.
 
@@ -52,6 +58,11 @@ Node is only needed to regenerate or validate source data. No npm packages are r
 
 ## Playtest notes
 
+<details>
+<summary>Show the puzzle solution</summary>
+
 The default PIN is **2001**. The riddles suggest a pair, two absences and a single object. A correct guess also works without collecting the lights.
+
+</details>
 
 For a release pass, replace the temporary synthetic dialogue with cleared performances, review model and material fidelity, test first-run controls, audio levels and performance on other PCs, and create a separate Shipping build. The development build includes debug controls. The Windows ZIP excludes debug symbols. No store upload or Steam integration is included.
